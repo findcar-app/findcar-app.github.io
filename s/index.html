@@ -10,40 +10,64 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="내차어디 · 주차 위치 공유">
 <meta property="og:description" content="눌러서 내 앱에 주차 층을 반영하세요.">
-<meta property="og:image" content="https://junghwan12345.github.io/s/card.jpg">
+<meta property="og:image" content="https://junghwan12345.github.io/s/card-v2.jpg">
 <meta property="og:image:width" content="800">
-<meta property="og:image:height" content="465">
+<meta property="og:image:height" content="400">
 <meta property="og:url" content="https://junghwan12345.github.io/s/">
 <style>
-  :root { color-scheme: light dark; --purple: #6B3F86; --fill: #8A5BA6; --text: #261D36; --sub: #787080; --bg: #F7F2FB; --card: #FFFFFF; }
-  @media (prefers-color-scheme: dark) { :root { --purple: #E3C8F2; --fill: #7E4F9A; --text: #F4F4F6; --sub: #BDBDC6; --bg: #17151A; --card: #242427; } }
+  /* 색과 크기는 앱 홈 화면(HomeDesign)과 같은 값을 쓴다. */
+  :root { color-scheme: light dark; --accent: #8062B5; --bg: #FFFFFF; --card: #FFFFFF; --text: #171717; --sub: #777777; --muted: #999999; --line: #ECECF2; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #D4C7FF; --bg: #121214; --card: #242427; --text: #F4F4F6; --sub: #BDBDC6; --muted: #AAAAAF; --line: #444449; } }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--text); }
-  main { max-width: 440px; margin: 0 auto; padding: 24px 20px 40px; }
-  img { width: 100%; border-radius: 20px; display: block; }
-  .card { background: var(--card); border-radius: 20px; padding: 20px; margin-top: 16px; }
-  .label { color: var(--sub); font-size: 14px; margin: 0 0 4px; }
-  .floor { font-size: 40px; font-weight: 800; margin: 0; }
-  .meta { color: var(--sub); font-size: 16px; margin: 6px 0 0; }
-  .btn { display: block; width: 100%; min-height: 52px; margin-top: 20px; border: 0; border-radius: 14px; background: var(--fill); color: #fff; font-size: 17px; font-weight: 700; text-align: center; line-height: 52px; text-decoration: none; }
-  .note { color: var(--sub); font-size: 14px; line-height: 1.6; margin: 16px 0 0; }
-  .note a { color: var(--purple); }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
+  main { max-width: 440px; margin: 0 auto; padding: max(8px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom)); overflow: hidden; }
+  header { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+  .brand { font-size: 15px; font-weight: 800; }
+  .chip { display: flex; align-items: center; gap: 6px; max-width: 180px; height: 32px; padding: 0 10px 0 8px; border-radius: 8px; background: var(--card); border: 0.5px solid var(--line); font-size: 15px; font-weight: 600; }
+  .chip img { width: 22px; height: auto; flex: none; }
+  .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero { container-type: inline-size; position: relative; width: 104%; margin: 4px -2% 0; aspect-ratio: 1120 / 800; }
+  .hero img { width: 100%; height: 100%; display: block; }
+  .pillar { position: absolute; left: 28.41%; top: 32.04%; width: 22%; height: 20%; transform: translate(-50%, -50%) rotate(-2deg); display: flex; align-items: center; justify-content: center; color: #FFFAF2; font-size: 10.5cqw; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+  .pillar.long { font-size: 7.6cqw; letter-spacing: -0.04em; }
+  .caption { text-align: center; margin-top: -2px; }
+  .title { font-size: 20px; font-weight: 700; margin: 0; }
+  .row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: 14px; min-width: 0; }
+  .tag { flex: none; font-size: 11px; color: var(--sub); background: var(--line); border-radius: 4px; padding: 1px 7px; }
+  .row .place { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .time { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 4px; font-size: 13px; color: var(--sub); }
+  .time svg { width: 13px; height: 13px; }
+  .card { margin-top: 24px; padding: 16px 18px; background: var(--card); border: 0.5px solid var(--line); border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.035); font-size: 14px; line-height: 1.55; color: var(--sub); }
+  .btn { display: block; margin-top: 14px; min-height: 52px; line-height: 52px; border-radius: 12px; background: var(--accent); color: #FFFFFF; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; }
+  @media (prefers-color-scheme: dark) { .btn { color: #1E1830; } }
+  .note { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: var(--sub); text-align: center; }
+  .note a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .bad { text-align: center; padding-top: 12px; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
-  <img src="card.jpg" alt="">
-  <section class="card" id="ok" hidden>
-    <p class="label" id="title">주차 위치를 받았어요</p>
-    <p class="floor" id="floor"></p>
-    <p class="meta" id="meta"></p>
-    <p class="meta" id="car" hidden></p>
+  <header>
+    <span class="brand">내차어디</span>
+    <span class="chip" id="chip" hidden><img src="key.webp" alt=""><span id="car"></span></span>
+  </header>
+  <div class="hero" aria-hidden="true">
+    <img src="car.webp" alt="">
+    <div class="pillar" id="pillar">P</div>
+  </div>
+  <section id="ok" hidden>
+    <div class="caption">
+      <p class="title" id="title">주차 위치를 받았어요</p>
+      <div class="row" id="placeRow" hidden><span class="tag" id="placeTag">장소</span><span class="place" id="place"></span></div>
+      <div class="time"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5" stroke-linecap="round"/></svg><span id="time"></span></div>
+    </div>
+    <div class="card" id="guide">버튼을 누르면 내차어디 앱이 열리고, 이 층을 반영할 내 차를 고를 수 있어요.</div>
     <a class="btn" id="open" href="#">내차어디 앱에서 반영하기</a>
     <p class="note" id="install"></p>
   </section>
-  <section class="card" id="bad" hidden>
-    <p class="floor" style="font-size:24px" id="badTitle">열 수 없는 공유예요</p>
+  <section class="bad" id="bad" hidden>
+    <p class="title" id="badTitle">열 수 없는 링크예요</p>
     <p class="note" id="badText">링크가 손상됐어요. 보낸 사람에게 다시 보내 달라고 해 주세요.</p>
   </section>
 </main>
@@ -75,20 +99,26 @@
     return;
   }
 
-  var floorLabel = floor <= 0 ? (ko ? "지상 " + (1 - floor) + "층" : (1 - floor) + "F")
-                              : (ko ? "지하 " + floor + "층" : "B" + floor);
-  var date = new Date(seconds * 1000);
-  var today = new Date().toDateString() === date.toDateString();
-  var time = today ? date.toLocaleTimeString(ko ? "ko-KR" : undefined, { hour: "numeric", minute: "2-digit" })
-                   : date.toLocaleString(ko ? "ko-KR" : undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-  var place = values.p || (values.k === "h" ? (ko ? "집" : "Home") : "");
+  // 앱 홈 기둥과 같은 표기. 지하는 B2, 지상은 1F.
+  var floorLabel = floor > 0 ? "B" + floor : (1 - floor) + "F";
+  var pillar = document.getElementById("pillar");
+  pillar.textContent = floorLabel;
+  pillar.classList.toggle("long", floorLabel.length > 2);
 
-  text("floor", floorLabel);
-  text("meta", [time, place].filter(Boolean).join(" · "));
-  if (values.n) {
-    text("car", (ko ? "보낸 차 · " : "From car ") + values.n);
-    document.getElementById("car").hidden = false;
-  }
+  var date = new Date(seconds * 1000);
+  var now = new Date();
+  var yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  var clock = date.toLocaleTimeString(ko ? "ko-KR" : undefined, { hour: "numeric", minute: "2-digit" });
+  var day = date.toDateString() === now.toDateString() ? (ko ? "오늘" : "Today")
+    : date.toDateString() === yesterday.toDateString() ? (ko ? "어제" : "Yesterday")
+    : date.toLocaleDateString(ko ? "ko-KR" : undefined, { month: "long", day: "numeric" });
+  text("time", day + " " + clock);
+
+  var place = values.p || (values.k === "h" ? (ko ? "집" : "Home") : "");
+  if (place) { text("place", place); document.getElementById("placeRow").hidden = false; }
+  if (values.n) { text("car", values.n); document.getElementById("chip").hidden = false; }
+  text("title", (ko ? (floor > 0 ? "지하 " + floor + "층" : "지상 " + (1 - floor) + "층") + "에 주차했어요"
+                    : "Parked on " + floorLabel));
 
   // 검사를 통과한 값만 다시 인코딩해 앱 주소를 만든다. 받은 문자열을 그대로 붙이지 않는다.
   var query = ["v", "s", "f", "t", "k", "p", "n"].filter(function (k) { return values[k]; })
@@ -112,7 +142,8 @@
                              : "No app? Search ‘내차어디’ on the App Store.";
   }
   if (!ko) {
-    text("title", "Parking location received");
+    text("placeTag", "Place");
+    text("guide", "The button opens the app so you can choose which car gets this floor.");
     open.textContent = "Apply in the app";
   }
   document.getElementById("ok").hidden = false;
