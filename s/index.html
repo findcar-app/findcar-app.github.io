@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- 카카오톡·문자로 받은 주차 위치를 보여주고 내차어디 앱에서 반영하도록 여는 공유 페이지 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>내차어디 · 주차 위치 공유</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="내차어디 · 주차 위치 공유">
+<meta property="og:description" content="눌러서 내 앱에 주차 층을 반영하세요.">
+<meta property="og:image" content="https://junghwan12345.github.io/s/card.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="465">
+<meta property="og:url" content="https://junghwan12345.github.io/s/">
+<style>
+  :root { color-scheme: light dark; --purple: #6B3F86; --fill: #8A5BA6; --text: #261D36; --sub: #787080; --bg: #F7F2FB; --card: #FFFFFF; }
+  @media (prefers-color-scheme: dark) { :root { --purple: #E3C8F2; --fill: #7E4F9A; --text: #F4F4F6; --sub: #BDBDC6; --bg: #17151A; --card: #242427; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--text); }
+  main { max-width: 440px; margin: 0 auto; padding: 24px 20px 40px; }
+  img { width: 100%; border-radius: 20px; display: block; }
+  .card { background: var(--card); border-radius: 20px; padding: 20px; margin-top: 16px; }
+  .label { color: var(--sub); font-size: 14px; margin: 0 0 4px; }
+  .floor { font-size: 40px; font-weight: 800; margin: 0; }
+  .meta { color: var(--sub); font-size: 16px; margin: 6px 0 0; }
+  .btn { display: block; width: 100%; min-height: 52px; margin-top: 20px; border: 0; border-radius: 14px; background: var(--fill); color: #fff; font-size: 17px; font-weight: 700; text-align: center; line-height: 52px; text-decoration: none; }
+  .note { color: var(--sub); font-size: 14px; line-height: 1.6; margin: 16px 0 0; }
+  .note a { color: var(--purple); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="card.jpg" alt="">
+  <section class="card" id="ok" hidden>
+    <p class="label" id="title">주차 위치를 받았어요</p>
+    <p class="floor" id="floor"></p>
+    <p class="meta" id="meta"></p>
+    <p class="meta" id="car" hidden></p>
+    <a class="btn" id="open" href="#">내차어디 앱에서 반영하기</a>
+    <p class="note" id="install"></p>
+  </section>
+  <section class="card" id="bad" hidden>
+    <p class="floor" style="font-size:24px" id="badTitle">열 수 없는 공유예요</p>
+    <p class="note" id="badText">링크가 손상됐어요. 보낸 사람에게 다시 보내 달라고 해 주세요.</p>
+  </section>
+</main>
+<script>
+(function () {
+  // 링크 값은 # 뒤에만 있어 서버로 전송되지 않는다. 이 페이지는 외부로 아무것도 보내지 않는다.
+  var ko = (navigator.language || "ko").toLowerCase().indexOf("ko") === 0;
+  var android = /android/i.test(navigator.userAgent);
+  var raw = location.hash.replace(/^#/, "");
+  var values = {};
+  raw.split("&").forEach(function (pair) {
+    var i = pair.indexOf("=");
+    if (i <= 0) return;
+    try { values[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1)); } catch (e) {}
+  });
+  var floor = parseInt(values.f, 10);
+  var seconds = parseInt(values.t, 10);
+  var valid = values.v === "1" && /^[A-Za-z0-9]{8,32}$/.test(values.s || "") &&
+    floor >= -9 && floor <= 10 && seconds > 0 && (values.k === "h" || values.k === "o");
+
+  function text(id, value) { document.getElementById(id).textContent = value; }
+
+  if (!valid) {
+    if (!ko) {
+      text("badTitle", "Can't open this link");
+      text("badText", "The link is damaged. Ask the sender to share again.");
+    }
+    document.getElementById("bad").hidden = false;
+    return;
+  }
+
+  var floorLabel = floor <= 0 ? (ko ? "지상 " + (1 - floor) + "층" : (1 - floor) + "F")
+                              : (ko ? "지하 " + floor + "층" : "B" + floor);
+  var date = new Date(seconds * 1000);
+  var today = new Date().toDateString() === date.toDateString();
+  var time = today ? date.toLocaleTimeString(ko ? "ko-KR" : undefined, { hour: "numeric", minute: "2-digit" })
+                   : date.toLocaleString(ko ? "ko-KR" : undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  var place = values.p || (values.k === "h" ? (ko ? "집" : "Home") : "");
+
+  text("floor", floorLabel);
+  text("meta", [time, place].filter(Boolean).join(" · "));
+  if (values.n) {
+    text("car", (ko ? "보낸 차 · " : "From car ") + values.n);
+    document.getElementById("car").hidden = false;
+  }
+
+  // 검사를 통과한 값만 다시 인코딩해 앱 주소를 만든다. 받은 문자열을 그대로 붙이지 않는다.
+  var query = ["v", "s", "f", "t", "k", "p", "n"].filter(function (k) { return values[k]; })
+    .map(function (k) { return k + "=" + encodeURIComponent(values[k]); }).join("&");
+  var play = "https://play.google.com/store/apps/details?id=com.parkingfloor.app";
+  var open = document.getElementById("open");
+  open.href = android
+    ? "intent://share?" + query + "#Intent;scheme=parkingfloor;package=com.parkingfloor.app;S.browser_fallback_url=" + encodeURIComponent(play) + ";end"
+    : "parkingfloor://share?" + query;
+
+  var install = document.getElementById("install");
+  if (android) {
+    install.textContent = ko ? "앱이 없으면 " : "No app? ";
+    var a = document.createElement("a");
+    a.href = play;
+    a.textContent = ko ? "Play 스토어에서 설치" : "Get it on Google Play";
+    install.appendChild(a);
+    install.appendChild(document.createTextNode(ko ? "해 주세요." : "."));
+  } else {
+    install.textContent = ko ? "앱이 없으면 App Store에서 ‘내차어디’를 검색해 설치해 주세요."
+                             : "No app? Search ‘내차어디’ on the App Store.";
+  }
+  if (!ko) {
+    text("title", "Parking location received");
+    open.textContent = "Apply in the app";
+  }
+  document.getElementById("ok").hidden = false;
+})();
+</script>
+</body>
+</html>
