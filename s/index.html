@@ -127,12 +127,27 @@
   open.href = android
     ? "intent://share?" + query + "#Intent;scheme=parkingfloor;package=com.parkingfloor.app;S.browser_fallback_url=" + encodeURIComponent(play) + ";end"
     : "parkingfloor://share?" + query;
+  var appStore = "https://apps.apple.com/kr/app/id6829385892";
+
+  // 아이폰은 앱이 없으면 스킴 주소가 아무 데도 가지 않는다. 앱이 열리면 이 페이지가 가려지므로,
+  // 잠시 뒤에도 페이지가 그대로 보이면 앱이 없다고 보고 App Store로 보낸다.
+  if (!android) {
+    open.addEventListener("click", function () {
+      var left = false;
+      function leave() { left = true; }
+      document.addEventListener("visibilitychange", function () { if (document.hidden) leave(); });
+      window.addEventListener("pagehide", leave);
+      setTimeout(function () {
+        if (!left && !document.hidden) location.href = appStore;
+      }, 2500);
+    });
+  }
 
   // 앱이 없을 때만 필요한 안내라 버튼 아래 한 줄로 작게 둔다.
   var install = document.getElementById("install");
   install.textContent = ko ? "앱이 없나요? " : "No app? ";
   var store = document.createElement("a");
-  store.href = android ? play : "https://apps.apple.com/kr/app/id6829385892";
+  store.href = android ? play : appStore;
   store.textContent = android ? (ko ? "Play 스토어에서 설치" : "Get it on Google Play")
                               : (ko ? "App Store에서 설치" : "Download on the App Store");
   install.appendChild(store);
