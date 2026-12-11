@@ -34,7 +34,10 @@
   .title { font-size: 20px; font-weight: 700; margin: 0; }
   .row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: 14px; min-width: 0; }
   .tag { flex: none; font-size: 11px; color: var(--sub); background: var(--line); border-radius: 4px; padding: 1px 7px; }
-  .row .place { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* 장소·구역이 길면 두 줄로 나눠 화면 밖으로 넘치지 않게 한다. */
+  .row { flex-wrap: wrap; gap: 4px 12px; }
+  .pair { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+  .row .place, #zone { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .time { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 4px; font-size: 13px; color: var(--sub); }
   .time svg { width: 13px; height: 13px; }
   .btn { display: block; margin-top: 28px; min-height: 52px; line-height: 52px; border-radius: 12px; background: var(--pin); color: var(--onpin); -webkit-tap-highlight-color: transparent; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; }
@@ -59,7 +62,7 @@
   <section id="ok" hidden>
     <div class="caption">
       <p class="title" id="title">주차 위치를 받았어요</p>
-      <div class="row" id="placeRow" hidden><span class="tag" id="placeTag">장소</span><span class="place" id="place"></span></div>
+      <div class="row" id="placeRow" hidden><span class="pair" id="placePair" hidden><span class="tag" id="placeTag">장소</span><span class="place" id="place"></span></span><span class="pair" id="zonePair" hidden><span class="tag" id="zoneTag">구역</span><span id="zone"></span></span></div>
       <div class="time"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5" stroke-linecap="round"/></svg><span id="time"></span></div>
     </div>
     <a class="btn" id="open" href="#">내차어디 앱에서 반영하기</a>
@@ -114,13 +117,17 @@
   text("time", day + " " + clock);
 
   var place = values.p || (values.k === "h" ? (ko ? "집" : "Home") : "");
-  if (place) { text("place", place); document.getElementById("placeRow").hidden = false; }
+  if (place) { text("place", place); document.getElementById("placePair").hidden = false; }
+  // 구역은 앱과 같은 최대 24자까지만 보인다.
+  var zone = (values.z || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 24);
+  if (zone) { text("zone", zone); document.getElementById("zonePair").hidden = false; }
+  if (place || zone) document.getElementById("placeRow").hidden = false;
   if (values.n) { text("car", values.n); document.getElementById("chip").hidden = false; }
   text("title", (ko ? (floor > 0 ? "지하 " + floor + "층" : "지상 " + (1 - floor) + "층") + "에 주차했어요"
                     : "Parked on " + floorLabel));
 
   // 검사를 통과한 값만 다시 인코딩해 앱 주소를 만든다. 받은 문자열을 그대로 붙이지 않는다.
-  var query = ["v", "s", "f", "t", "k", "p", "n"].filter(function (k) { return values[k]; })
+  var query = ["v", "s", "f", "z", "t", "k", "p", "n"].filter(function (k) { return values[k]; })
     .map(function (k) { return k + "=" + encodeURIComponent(values[k]); }).join("&");
   var play = "https://play.google.com/store/apps/details?id=com.parkingfloor.app";
   var open = document.getElementById("open");
@@ -153,6 +160,7 @@
   install.appendChild(store);
   if (!ko) {
     text("placeTag", "Place");
+    text("zoneTag", "Spot");
     open.textContent = "Apply in the app";
   }
   document.getElementById("ok").hidden = false;
