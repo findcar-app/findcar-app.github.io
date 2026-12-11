@@ -131,14 +131,11 @@
   // 앱이 없을 때만 필요한 안내라 버튼 아래 한 줄로 작게 둔다.
   var install = document.getElementById("install");
   install.textContent = ko ? "앱이 없나요? " : "No app? ";
-  if (android) {
-    var a = document.createElement("a");
-    a.href = play;
-    a.textContent = ko ? "Play 스토어에서 설치" : "Get it on Google Play";
-    install.appendChild(a);
-  } else {
-    install.appendChild(document.createTextNode(ko ? "App Store에서 ‘내차어디’ 검색" : "Search ‘내차어디’ on the App Store"));
-  }
+  var store = document.createElement("a");
+  store.href = android ? play : "https://apps.apple.com/kr/app/id6829385892";
+  store.textContent = android ? (ko ? "Play 스토어에서 설치" : "Get it on Google Play")
+                              : (ko ? "App Store에서 설치" : "Download on the App Store");
+  install.appendChild(store);
   if (!ko) {
     text("placeTag", "Place");
     open.textContent = "Apply in the app";
