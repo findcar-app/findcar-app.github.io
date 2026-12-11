@@ -16,10 +16,10 @@
 <meta property="og:url" content="https://junghwan12345.github.io/s/">
 <style>
   /* 색과 크기는 앱 홈 화면(HomeDesign)과 같은 값을 쓴다. */
-  :root { color-scheme: light dark; --accent: #8062B5; --bg: #FFFFFF; --card: #FFFFFF; --text: #171717; --sub: #777777; --muted: #999999; --line: #ECECF2; }
-  @media (prefers-color-scheme: dark) { :root { --accent: #D4C7FF; --bg: #121214; --card: #242427; --text: #F4F4F6; --sub: #BDBDC6; --muted: #AAAAAF; --line: #444449; } }
+  :root { color-scheme: light dark; --accent: #8062B5; --bg: #FFFFFF; --card: #FFFFFF; --text: #171717; --sub: #777777; --muted: #999999; --line: #ECECF2; --pin: #D4B0E8; --onpin: #3F2152; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #D4C7FF; --bg: #121214; --card: #242427; --text: #F4F4F6; --sub: #BDBDC6; --muted: #AAAAAF; --line: #444449; --pin: #B58BCB; --onpin: #2A1238; } }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
   main { max-width: 440px; margin: 0 auto; padding: max(8px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom)); overflow: hidden; }
   header { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
   .brand { font-size: 15px; font-weight: 800; }
@@ -31,18 +31,20 @@
   .pillar { position: absolute; left: 28.41%; top: 32.04%; width: 22%; height: 20%; transform: translate(-50%, -50%) rotate(-2deg); display: flex; align-items: center; justify-content: center; color: #FFFAF2; font-size: 10.5cqw; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
   .pillar.long { font-size: 7.6cqw; letter-spacing: -0.04em; }
   .caption { text-align: center; margin-top: -2px; }
-  .title { font-size: 20px; font-weight: 700; margin: 0; }
-  .row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: 14px; min-width: 0; }
+  .title { font-size: 20px; font-weight: 700; margin: 0; white-space: nowrap; }
+  .info { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 10px; row-gap: 4px; margin-top: 8px; }
+  .row { display: flex; align-items: center; gap: 7px; font-size: 14px; min-width: 0; max-width: 100%; }
   .tag { flex: none; font-size: 11px; color: var(--sub); background: var(--line); border-radius: 4px; padding: 1px 7px; }
   .row .place { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .time { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 4px; font-size: 13px; color: var(--sub); }
+  .time { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--sub); white-space: nowrap; }
   .time svg { width: 13px; height: 13px; }
-  .card { margin-top: 24px; padding: 16px 18px; background: var(--card); border: 0.5px solid var(--line); border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.035); font-size: 14px; line-height: 1.55; color: var(--sub); }
-  .btn { display: block; margin-top: 14px; min-height: 52px; line-height: 52px; border-radius: 12px; background: var(--accent); color: #FFFFFF; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; }
-  @media (prefers-color-scheme: dark) { .btn { color: #1E1830; } }
-  .note { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: var(--sub); text-align: center; }
+  .card { margin-top: 24px; padding: 14px 16px; text-align: center; text-wrap: balance; background: var(--card); border: 0.5px solid var(--line); border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.035); font-size: 14px; line-height: 1.55; color: var(--sub); }
+  .btn { display: block; margin-top: 12px; min-height: 52px; line-height: 52px; border-radius: 12px; background: var(--pin); color: var(--onpin); -webkit-tap-highlight-color: transparent; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; }
+  .btn:active { filter: brightness(0.94); }
+  .note { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: var(--sub); text-align: center; text-wrap: balance; }
   .note a { color: var(--accent); font-weight: 600; text-decoration: none; }
   .bad { text-align: center; padding-top: 12px; }
+  .nw { white-space: nowrap; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -59,16 +61,18 @@
   <section id="ok" hidden>
     <div class="caption">
       <p class="title" id="title">주차 위치를 받았어요</p>
+      <div class="info">
       <div class="row" id="placeRow" hidden><span class="tag" id="placeTag">장소</span><span class="place" id="place"></span></div>
       <div class="time"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5" stroke-linecap="round"/></svg><span id="time"></span></div>
+      </div>
     </div>
-    <div class="card" id="guide">버튼을 누르면 내차어디 앱이 열리고, 이 층을 반영할 내 차를 고를 수 있어요.</div>
+    <div class="card" id="guide"><span class="nw">앱이 열리면</span> <span class="nw">반영할 내 차를 고를 수 있어요</span></div>
     <a class="btn" id="open" href="#">내차어디 앱에서 반영하기</a>
     <p class="note" id="install"></p>
   </section>
   <section class="bad" id="bad" hidden>
     <p class="title" id="badTitle">열 수 없는 링크예요</p>
-    <p class="note" id="badText">링크가 손상됐어요. 보낸 사람에게 다시 보내 달라고 해 주세요.</p>
+    <p class="note" id="badText"><span class="nw">링크가 손상됐어요</span><br><span class="nw">보낸 사람에게</span> <span class="nw">다시 보내 달라고 해 주세요</span></p>
   </section>
 </main>
 <script>
@@ -136,14 +140,20 @@
     a.href = play;
     a.textContent = ko ? "Play 스토어에서 설치" : "Get it on Google Play";
     install.appendChild(a);
-    install.appendChild(document.createTextNode(ko ? "해 주세요." : "."));
+    install.appendChild(document.createTextNode(ko ? "해 주세요" : ""));
   } else {
-    install.textContent = ko ? "앱이 없으면 App Store에서 ‘내차어디’를 검색해 설치해 주세요."
-                             : "No app? Search ‘내차어디’ on the App Store.";
+    (ko ? ["앱이 없으면 App Store에서", "‘내차어디’를 찾아 주세요"] : ["No app?", "Search ‘내차어디’ on the App Store."])
+      .forEach(function (part, i) {
+        if (i) install.appendChild(document.createTextNode(" "));
+        var span = document.createElement("span");
+        span.className = "nw";
+        span.textContent = part;
+        install.appendChild(span);
+      });
   }
   if (!ko) {
     text("placeTag", "Place");
-    text("guide", "The button opens the app so you can choose which car gets this floor.");
+    text("guide", "Choose which car to update in the app");
     open.textContent = "Apply in the app";
   }
   document.getElementById("ok").hidden = false;
