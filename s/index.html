@@ -16,8 +16,8 @@
 <meta property="og:url" content="https://findcar-app.github.io/s/">
 <style>
   /* 색과 크기는 앱 홈 화면(HomeDesign)과 같은 값을 쓴다. */
-  :root { color-scheme: light dark; --accent: #8062B5; --bg: #FFFFFF; --card: #FFFFFF; --text: #171717; --sub: #777777; --muted: #999999; --line: #ECECF2; --pin: #D4B0E8; --onpin: #3F2152; }
-  @media (prefers-color-scheme: dark) { :root { --accent: #D4C7FF; --bg: #121214; --card: #242427; --text: #F4F4F6; --sub: #BDBDC6; --muted: #AAAAAF; --line: #444449; --pin: #B58BCB; --onpin: #2A1238; } }
+  :root { color-scheme: light dark; --accent: #8062B5; --bg: #FFFFFF; --card: #FFFFFF; --text: #171717; --sub: #777777; --muted: #999999; --line: #ECECF2; --btn: #F4EAFA; --onbtn: #6B3F86; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #D4C7FF; --bg: #121214; --card: #242427; --text: #F4F4F6; --sub: #BDBDC6; --muted: #AAAAAF; --line: #444449; --btn: #3A2F42; --onbtn: #E3C8F2; } }
   * { box-sizing: border-box; }
   body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
   main { max-width: 440px; margin: 0 auto; padding: max(8px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom)); overflow: hidden; }
@@ -40,7 +40,7 @@
   .row .place, #zone { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .time { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 4px; font-size: 13px; color: var(--sub); }
   .time svg { width: 13px; height: 13px; }
-  .btn { display: block; margin-top: 28px; min-height: 52px; line-height: 52px; border-radius: 12px; background: var(--pin); color: var(--onpin); -webkit-tap-highlight-color: transparent; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; }
+  .btn { display: block; margin-top: 28px; min-height: 52px; line-height: 52px; border-radius: 14px; background: var(--btn); color: var(--onbtn); -webkit-tap-highlight-color: transparent; font-size: 16px; font-weight: 800; text-align: center; text-decoration: none; }
   .btn:active { filter: brightness(0.94); }
   .note { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: var(--sub); text-align: center; text-wrap: balance; }
   .note a { color: var(--accent); font-weight: 600; text-decoration: none; }
